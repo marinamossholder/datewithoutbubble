@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Date Widget</title>
+  <style>
+    body {
+      margin: 0;
+      background: transparent; /* so Notion's background shows through */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    .date-box {
+      color: #2f3437; /* Notion's default text color */
+      font-size: 1.5rem; /* H2 size */
+      font-weight: 600; /* Heading weight */
+      line-height: 1.4;
+    }
+
+    @media (max-width: 500px) {
+      .date-box {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="date-box" id="dateBox"></div>
+
+  <script>
+    function updateDate() {
+      const now = new Date();
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      document.getElementById('dateBox').textContent = now.toLocaleDateString(undefined, options);
+    }
+
+    updateDate();
+
+    // Refresh at midnight
+    const now = new Date();
+    const msUntilMidnight =
+      new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime() - now.getTime();
+    setTimeout(() => {
+      updateDate();
+      setInterval(updateDate, 24 * 60 * 60 * 1000);
+    }, msUntilMidnight);
+  </script>
+</body>
+</html>
